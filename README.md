@@ -28,6 +28,16 @@ To upload by hand instead, use the release zip `blacksuit-industries-porkbun.zip
 
 The contact form still does not send mail. Replace the placeholder email, phone, and service area, and connect the form to an inbox, before treating the domain as the public desk.
 
+## Owner feedback
+
+The feedback control stays off for visitors. Open any page with `?feedback=1` to turn it on for this browser:
+
+https://bgjackso.github.io/BlacksuitIndustries-website/?feedback=1
+
+That choice is saved in `localStorage`, so the button stays while you move between pages. The button sits at the bottom right. Click it, then click an element (or tap, on a phone). The gold outline shows what is under the pointer. Esc cancels. **Comment on this page** leaves a note that is not tied to one element. Write the change, optionally pick text, design, image, layout, or bug, and **Open GitHub issue**. That opens a new issue on this repository, labeled `site-feedback`, with the note, page path, CSS selector, tag, a short bit of visible text, the viewport, and the time. Nothing is sent to a server, and the site has no tokens.
+
+Turn it off with the × on the button (it asks you to confirm), or open any page with `?feedback=0`.
+
 ## Preview locally
 
 From this folder:
