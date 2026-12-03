@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07080a">
+  <title>Computer Repair · Blacksuit Industries</title>
+  <meta name="description" content="Blacksuit Industries repairs systems of every size and gets a business running again. Consulting covers software, networking, servers, and cybersecurity. Prices are quoted per job.">
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="images/logo.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-repair">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="images/logo.png" width="350" height="351" alt="">
+      <span class="brand-text">
+        <span class="brand-name">Blacksuit</span>
+        <span class="brand-sub">Industries</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Open menu</span>
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="future-plans.html">Future Plans</a>
+      <a href="computer-repair.html" aria-current="page">Computer Repair</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <header class="page-hero wrap">
+      <p class="kicker">Aiding small business needs</p>
+      <h1>Computer repair</h1>
+      <blockquote class="pull">
+        <p>Our team are experts when it comes to system repairs! No system is too big or too small for us to fix up and get your business back up and running.</p>
+      </blockquote>
+      <p class="lede">Over 12 years of experience in the information technology field. The same desk covers the repair bench and the consulting questions: software development, networking, servers and systems, cybersecurity, and whatever else you need to ask.</p>
+      <div class="actions">
+        <a class="btn btn-gold" href="#contact">Request a repair</a>
+        <a class="btn" href="#services">See the services</a>
+      </div>
+    </header>
+
+    <div class="repair-layout wrap">
+      <div id="services">
+        <h2>Services</h2>
+        <p class="note">Prices are not listed. Work is quoted after you describe the job.</p>
+        <ol class="catalog">
+          <li>
+            <div>
+              <h3>System repairs</h3>
+              <p>Desktops, laptops, and the other machines a business depends on. No system is too big or too small to fix up and get you running again.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Data recovery</h3>
+              <p>When a drive or a device stops giving the files back. Each case is different, so the team looks at the failure before promising an outcome.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Servers and systems</h3>
+              <p>Server and systems work sits with the consulting practice: the machines that keep a small office online.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Networking</h3>
+              <p>Network setup, and the everyday questions that come with it.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Programming and software</h3>
+              <p>Software development and programming, for clients who need something built as well as something fixed.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Application aid</h3>
+              <p>Help with the applications a business already runs. Name the program and what it is doing.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Cybersecurity</h3>
+              <p>Cybersecurity questions, covered with the rest of the IT consulting work.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Continuous support</h3>
+              <p>Support that stays on after the first repair. How it is arranged is agreed with each client. No plan names are posted.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Consulting</h3>
+              <p>General questions across the IT field, for clients from small business to community aid.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <aside id="contact" class="contact-panel">
+        <h2>Request a repair</h2>
+        <p class="placeholder-note">These contact details are placeholders. They are not a working email, phone number, or address.</p>
+        <dl class="placeholders">
+          <div>
+            <dt>Email</dt>
+            <dd><span class="ph-value">[ email address ]</span> <span class="ph-tag">Placeholder</span></dd>
+          </div>
+          <div>
+            <dt>Phone</dt>
+            <dd><span class="ph-value">[ phone number ]</span> <span class="ph-tag">Placeholder</span></dd>
+          </div>
+          <div>
+            <dt>Service area</dt>
+            <dd><span class="ph-value">[ city or region ]</span> <span class="ph-tag">Placeholder</span></dd>
+          </div>
+        </dl>
+        <p class="form-intro">Describe the job below. This form is a preview: it checks the fields, then stops. It does not send or store anything.</p>
+        <noscript>
+          <p class="form-intro">JavaScript is off, so the preview check cannot run. The form would not send a message either way.</p>
+        </noscript>
+        <form id="repair-form" class="repair-form" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+            <p id="name-error" class="field-error"></p>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="email-error">
+            <p id="email-error" class="field-error"></p>
+          </div>
+          <div class="field">
+            <label for="phone">Phone <span class="optional">(optional)</span></label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="phone-error">
+            <p id="phone-error" class="field-error"></p>
+          </div>
+          <div class="field">
+            <label for="service">What needs help</label>
+            <select id="service" name="service" required aria-describedby="service-error">
+              <option value="">Choose a service</option>
+              <option>System repair</option>
+              <option>Data recovery</option>
+              <option>Servers and systems</option>
+              <option>Networking</option>
+              <option>Programming and software</option>
+              <option>Application aid</option>
+              <option>Cybersecurity question</option>
+              <option>Continuous support</option>
+              <option>Consulting</option>
+              <option>Not sure yet</option>
+            </select>
+            <p id="service-error" class="field-error"></p>
+          </div>
+          <div class="field">
+            <label for="message">What happened</label>
+            <textarea id="message" name="message" required aria-describedby="message-error"></textarea>
+            <p id="message-error" class="field-error"></p>
+          </div>
+          <button class="btn btn-gold" type="submit">Send request</button>
+        </form>
+        <div id="form-result" class="form-result" hidden tabindex="-1">
+          <h3>This request stayed on this page.</h3>
+          <p>Nothing was sent and nothing was saved. Replace the placeholder email, phone, and service area with real contact details, and connect this form to an inbox, before the page goes live.</p>
+          <button class="btn" id="form-revise" type="button">Revise the note</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <img src="images/logo.png" width="350" height="351" alt="">
+          <span class="brand-text">
+            <span class="brand-name">Blacksuit</span>
+            <span class="brand-sub">Industries</span>
+          </span>
+        </a>
+        <p>Technology, innovation, consulting, and entertainment.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Pages</h2>
+        <a href="index.html">Home</a>
+        <a href="future-plans.html">Future Plans</a>
+        <a href="computer-repair.html">Computer Repair</a>
+      </nav>
+      <div>
+        <h2>Repair desk</h2>
+        <p>No system is too big or too small.</p>
+        <a class="text-link" href="computer-repair.html#contact">Request a repair</a>
+      </div>
+    </div>
+    <p class="wrap legal">© Blacksuit Industries. The email, phone, and service area on the repair page are placeholders.</p>
+  </footer>
+  <script src="js/site.js"></script>
+</body>
+</html>
