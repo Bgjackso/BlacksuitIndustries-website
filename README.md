@@ -30,13 +30,17 @@ The contact form still does not send mail. Replace the placeholder email, phone,
 
 ## Owner feedback
 
-The feedback control stays off for visitors. Open any page with `?feedback=1` to turn it on for this browser:
+Visitors never see this. Open any page with `?feedback=1` to turn it on in this browser:
 
 https://bgjackso.github.io/BlacksuitIndustries-website/?feedback=1
 
-That choice is saved in `localStorage`, so the button stays while you move between pages. The button sits at the bottom right. Click it, then click an element (or tap, on a phone). The gold outline shows what is under the pointer. Esc cancels. **Comment on this page** leaves a note that is not tied to one element. Write the change, optionally pick text, design, image, layout, or bug, and **Open GitHub issue**. That opens a new issue on this repository, labeled `site-feedback`, with the note, page path, CSS selector, tag, a short bit of visible text, the viewport, and the time. Nothing is sent to a server, and the site has no tokens.
+The choice is saved, so **Mark the page** stays at the bottom right while you move around. Click it, then draw on the page with the mouse or a finger: circles, scribbles, or arrows. Draw as many marks as you need. **Undo** removes the last one. **Clear** removes them all. **Scroll** lets the page move so you can mark something further down; **Draw** goes back to the pen. **Write note** is where you say what should change. You can leave the category on General, or pick text, design, image, layout, or bug. A note with no marks is about the whole page.
 
-Turn it off with the × on the button (it asks you to confirm), or open any page with `?feedback=0`.
+**Open GitHub issue** opens a new issue on this repository. The text lists each mark’s box on the page and the words inside it, plus the page path and the screen size. A picture of the screen with the marks drawn on it is downloaded as `blacksuit-feedback.png`. Click **Copy picture**, click in the GitHub issue, and paste. If paste does nothing, attach the downloaded file. The site does not upload the picture itself, and it has no tokens.
+
+Turn it off with the × (it asks you to confirm), or open any page with `?feedback=0`.
+
+The picture helper is [html2canvas](https://html2canvas.hertzen.com) 1.4.1 (MIT). It is loaded only after feedback mode is on. See `js/html2canvas.LICENSE.txt`.
 
 ## Preview locally
 
