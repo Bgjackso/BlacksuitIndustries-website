@@ -8,7 +8,27 @@ A static redesign of the public site at [blacksuitindustries.com](https://blacks
 
 Copy stays with what the current site actually says. Prices, a phone number, an address, and testimonials are not invented. Contact details are marked placeholders.
 
-## Preview
+## Demo
+
+This repository is the demo. GitHub Pages serves the `main` branch from the repository root:
+
+https://bgjackso.github.io/BlacksuitIndustries-website/
+
+Paths are relative, so the same files work on that subpath and on a domain root.
+
+## Porkbun
+
+The site is already in the shape Porkbun Static Hosting expects. `index.html` is at the root of `main`, next to the other pages and the `css`, `js`, `images`, and `fonts` folders. There is no build step and no server code. Every file uses an extension Porkbun’s static host accepts (`html`, `css`, `js`, `png`, `jpg`, `woff2`, `txt`, `xml`, `md`).
+
+When Static Hosting is turned on for the domain, connect GitHub and choose this repository and the `main` branch. Porkbun publishes whatever is at the root of that branch. Later pushes to `main` update the live site.
+
+To upload by hand instead, use the release zip `blacksuit-industries-porkbun.zip`. Its top level is `index.html`, not a wrapper folder. In the Static Hosting panel, upload that zip, or unzip it and put those files in the hosting root over FTP. Do not upload the `.git` directory.
+
+`404.html` is the unknown-page screen. Point the host at it if the panel has a custom 404 setting.
+
+The contact form still does not send mail. Replace the placeholder email, phone, and service area, and connect the form to an inbox, before treating the domain as the public desk.
+
+## Preview locally
 
 From this folder:
 
@@ -17,14 +37,6 @@ python3 -m http.server 8742
 ```
 
 Open [http://127.0.0.1:8742](http://127.0.0.1:8742).
-
-## Host it
-
-Upload the folder as-is to any static host: GitHub Pages, Netlify, Cloudflare Pages, S3, or nginx. Paths are relative, so the site also works in a subfolder.
-
-Point the host’s 404 page at `404.html` if you want unknown URLs to stay on-brand. Python’s built-in server does not do that on its own.
-
-Before publishing, replace the placeholder email, phone, and service area on the repair page, and connect the form to a real inbox. Until then the form only checks the fields in the browser and tells the visitor that nothing was sent.
 
 ## Images
 
