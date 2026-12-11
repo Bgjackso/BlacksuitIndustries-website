@@ -30,15 +30,21 @@ The contact form still does not send mail. Replace the placeholder email, phone,
 
 ## Owner feedback
 
-Visitors never see this. Open any page with `?feedback=1` to turn it on in this browser:
+Visitors never see this. The feedback key is not in this repository. You keep it in your browser.
+
+To pair this browser, open any page with `#feedback-key=` and your key immediately after the equals sign:
+
+`https://bgjackso.github.io/BlacksuitIndustries-website/#feedback-key=`
+
+The page stores the key, turns feedback mode on, and removes the key from the address bar. A fragment is not sent to the server. You can also turn the tool on without a key by opening `?feedback=1`. **Send to my assistant** then asks you to paste the key once. **Forget key** removes it.
 
 https://bgjackso.github.io/BlacksuitIndustries-website/?feedback=1
 
-The choice is saved, so **Mark the page** stays at the bottom right while you move around. Click it, then draw on the page with the mouse or a finger: circles, scribbles, or arrows. Draw as many marks as you need. **Undo** removes the last one. **Clear** removes them all. **Scroll** lets the page move so you can mark something further down; **Draw** goes back to the pen. **Write note** is where you say what should change. You can leave the category on General, or pick text, design, image, layout, or bug. A note with no marks is about the whole page.
+**Mark the page** sits at the bottom right. Draw circles, scribbles, or arrows. **Scroll** lets the page move; **Draw** returns to the pen. **Undo** and **Clear** edit the marks. **Write note** is where you say what should change. A note with no marks is about the whole page.
 
-**Open GitHub issue** opens a new issue on this repository. The text lists each mark’s box on the page and the words inside it, plus the page path and the screen size. A picture of the screen with the marks drawn on it is downloaded as `blacksuit-feedback.png`. Click **Copy picture**, click in the GitHub issue, and paste. If paste does nothing, attach the downloaded file. The site does not upload the picture itself, and it has no tokens.
+**Send to my assistant** posts the note, the page address, each mark’s box and the text inside it, and a small picture of the marked screen. When it works, the panel says “Sent! Your assistant got it.” If the key is rejected, it is forgotten and you can paste it again. **Or open a GitHub issue instead** is only a backup.
 
-Turn it off with the × (it asks you to confirm), or open any page with `?feedback=0`.
+Turn the tool off with the × (it asks you to confirm), or open any page with `?feedback=0`. That does not forget the key.
 
 The picture helper is [html2canvas](https://html2canvas.hertzen.com) 1.4.1 (MIT). It is loaded only after feedback mode is on. See `js/html2canvas.LICENSE.txt`.
 

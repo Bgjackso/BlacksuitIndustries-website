@@ -1,18 +1,34 @@
 (function () {
   var STORAGE_KEY = "bsi-feedback";
+  var KEY_STORAGE = "bsi-feedback-key";
   var MAX_URL = 1900;
   var REPO = "https://github.com/Bgjackso/BlacksuitIndustries-website";
+  var WEBHOOK = "https://api2.cursor.sh/automations/webhook/1c69f420-cb0b-57ec-9dc8-3d7848169593";
+
+  var justPaired = false;
+  var hashKey = "";
+  try {
+    hashKey = new URLSearchParams(window.location.hash.replace(/^#/, "")).get("feedback-key") || "";
+  } catch (err) { hashKey = ""; }
+  if (hashKey) {
+    justPaired = true;
+    try {
+      localStorage.setItem(KEY_STORAGE, hashKey);
+      localStorage.setItem(STORAGE_KEY, "1");
+    } catch (err) { /* private mode */ }
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
 
   var params = new URLSearchParams(window.location.search);
   var flag = params.get("feedback");
-  if (flag === "0") {
+  if (!justPaired && flag === "0") {
     try { localStorage.removeItem(STORAGE_KEY); } catch (err) { /* private mode */ }
   } else if (flag === "1") {
     try { localStorage.setItem(STORAGE_KEY, "1"); } catch (err) { /* private mode */ }
   }
   if (flag === "0" || flag === "1") {
     params.delete("feedback");
-    var cleaned = window.location.pathname + (params.toString() ? "?" + params.toString() : "") + window.location.hash;
+    var cleaned = window.location.pathname + (params.toString() ? "?" + params.toString() : "");
     history.replaceState(null, "", cleaned);
   }
 
@@ -23,8 +39,6 @@
   var strokes = [];
   var drawing = null;
   var mode = "idle";
-  var pictureBlob = null;
-  var lastIssueUrl = "";
 
   var root = document.createElement("div");
   root.className = "fb-root";
@@ -61,18 +75,22 @@
         '<label class="fb-field"><span>Note</span>' +
           '<textarea class="fb-note" maxlength="800" placeholder="Say what to change, in plain language."></textarea>' +
         "</label>" +
+        '<div class="fb-key" hidden>' +
+          '<label class="fb-field"><span>Feedback key</span>' +
+            '<input class="fb-key-input" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your feedback key">' +
+          "</label>" +
+          '<p class="fb-key-help">This stays in this browser only. It is not saved in the website.</p>' +
+        "</div>" +
         '<p class="fb-error" role="alert"></p>' +
         '<div class="fb-actions">' +
-          '<button type="submit" class="fb-primary">Open GitHub issue</button>' +
+          '<button type="submit" class="fb-primary">Send to my assistant</button>' +
           '<button type="button" class="fb-secondary">Back to drawing</button>' +
         "</div>" +
+        '<p class="fb-key-row"><button type="button" class="fb-forget" hidden>Forget key</button></p>' +
+        '<p class="fb-github-row"><a class="fb-github" href="#">Or open a GitHub issue instead</a></p>' +
       "</form>" +
       '<div class="fb-after" hidden>' +
         '<p class="fb-after-text"></p>' +
-        '<div class="fb-actions">' +
-          '<button type="button" class="fb-copy">Copy picture</button>' +
-          '<a class="fb-again" target="_blank" rel="noopener noreferrer">Open the issue again</a>' +
-        "</div>" +
         '<div class="fb-actions">' +
           '<button type="button" class="fb-another">Start another note</button>' +
         "</div>" +
@@ -97,9 +115,26 @@
   var error = root.querySelector(".fb-error");
   var after = root.querySelector(".fb-after");
   var afterText = root.querySelector(".fb-after-text");
-  var copyBtn = root.querySelector(".fb-copy");
-  var again = root.querySelector(".fb-again");
+  var keyBox = root.querySelector(".fb-key");
+  var keyInput = root.querySelector(".fb-key-input");
+  var forgetBtn = root.querySelector(".fb-forget");
   var off = root.querySelector(".fb-off");
+
+  function storedKey() {
+    try { return localStorage.getItem(KEY_STORAGE) || ""; } catch (err) { return ""; }
+  }
+
+  function forgetKey() {
+    try { localStorage.removeItem(KEY_STORAGE); } catch (err) { /* ignore */ }
+    keyInput.value = "";
+    syncKeyUi();
+  }
+
+  function syncKeyUi() {
+    var has = !!storedKey();
+    keyBox.hidden = has;
+    forgetBtn.hidden = !has;
+  }
 
   function resize() {
     var dpr = window.devicePixelRatio || 1;
@@ -400,7 +435,37 @@
     });
   }
 
+  function jpegDataUrl(surface) {
+    var maxWidth = 1000;
+    var width = surface.width;
+    var height = surface.height;
+    var scale = width > maxWidth ? maxWidth / width : 1;
+    width = Math.max(1, Math.round(width * scale));
+    height = Math.max(1, Math.round(height * scale));
+    var quality = 0.6;
+    var out = document.createElement("canvas");
+    function render() {
+      out.width = width;
+      out.height = height;
+      out.getContext("2d").drawImage(surface, 0, 0, width, height);
+      return out.toDataURL("image/jpeg", quality);
+    }
+    var url = render();
+    var guard = 0;
+    while (url.length > 250 * 1024 && guard < 8) {
+      guard += 1;
+      if (quality > 0.35) quality = Math.round((quality - 0.1) * 10) / 10;
+      else {
+        width = Math.max(480, Math.round(width * 0.75));
+        height = Math.max(1, Math.round(height * 0.75));
+      }
+      url = render();
+    }
+    return url.length > 250 * 1024 ? "" : url;
+  }
+
   function takePicture() {
+    if (!strokes.length) return Promise.resolve("");
     return loadLibrary().then(function () {
       return window.html2canvas(document.body, {
         backgroundColor: "#07080a",
@@ -419,39 +484,64 @@
       });
     }).then(function (surface) {
       paintMarks(surface);
-      return new Promise(function (resolve) {
-        surface.toBlob(function (blob) { resolve(blob); }, "image/png");
-      });
-    });
-  }
-
-  function downloadPicture(blob) {
-    var link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = "blacksuit-feedback.png";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(function () { URL.revokeObjectURL(link.href); }, 4000);
-  }
-
-  function copyPicture() {
-    if (!pictureBlob || !navigator.clipboard || !window.ClipboardItem) return Promise.reject(new Error("clipboard"));
-    return navigator.clipboard.write([new ClipboardItem({ "image/png": pictureBlob })]);
-  }
-
-  function openIssue(url) {
-    lastIssueUrl = url;
-    again.href = url;
-    var opened = window.open(url, "_blank", "noopener,noreferrer");
-    return opened;
+      return jpegDataUrl(surface);
+    }).catch(function () { return ""; });
   }
 
   function showAfter(message) {
     form.hidden = true;
     after.hidden = false;
     afterText.textContent = message;
-    copyBtn.hidden = !pictureBlob;
+  }
+
+  function markRecords() {
+    return strokes.map(function (stroke) {
+      var box = bbox(stroke);
+      return {
+        bbox: {
+          x: Math.round(box.x),
+          y: Math.round(box.y),
+          w: Math.round(box.w),
+          h: Math.round(box.h)
+        },
+        elements: elementsIn(stroke).map(function (item) {
+          return { selector: item.selector, tag: item.tag, text: item.text };
+        })
+      };
+    });
+  }
+
+  function payload(noteText, marks, screenshot) {
+    var body = {
+      source: "blacksuit-site-feedback",
+      note: noteText,
+      category: category.value || "general",
+      page: {
+        path: window.location.pathname + window.location.hash,
+        url: window.location.href
+      },
+      viewport: {
+        width: window.innerWidth,
+        height: window.innerHeight,
+        scrollX: Math.round(window.scrollX),
+        scrollY: Math.round(window.scrollY)
+      },
+      timestamp: new Date().toISOString(),
+      marks: marks
+    };
+    if (screenshot) body.screenshot = screenshot;
+    return body;
+  }
+
+  function postNote(body, key) {
+    return fetch(WEBHOOK, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + key
+      },
+      body: JSON.stringify(body)
+    });
   }
 
   canvas.addEventListener("pointerdown", function (event) {
@@ -507,6 +597,7 @@
     error.textContent = "";
     form.hidden = false;
     after.hidden = true;
+    syncKeyUi();
     if (!strokes.length) {
       where.textContent = "No circles yet. This note will be about the whole page. Draw first if you want to point at something.";
     } else {
@@ -532,49 +623,83 @@
       note.focus();
       return;
     }
+    if (!storedKey()) {
+      var typed = keyInput.value.trim();
+      if (!typed) {
+        keyBox.hidden = false;
+        error.textContent = "Paste your feedback key, then send.";
+        keyInput.focus();
+        return;
+      }
+      try { localStorage.setItem(KEY_STORAGE, typed); } catch (err) { /* ignore */ }
+      keyInput.value = "";
+      syncKeyUi();
+    }
+    var key = storedKey();
+    if (!key) {
+      error.textContent = "Paste your feedback key, then send.";
+      keyBox.hidden = false;
+      return;
+    }
     error.textContent = "";
     var button = form.querySelector(".fb-primary");
     button.disabled = true;
-    button.textContent = strokes.length ? "Preparing picture…" : "Opening issue…";
+    button.textContent = strokes.length ? "Preparing picture…" : "Sending…";
     var saved = strokes.slice();
-    var ready = strokes.length ? takePicture() : Promise.resolve(null);
-    ready.then(function (blob) {
-      pictureBlob = blob;
-      if (blob) downloadPicture(blob);
-      var url = issueUrl(text, !!blob);
+    takePicture().then(function (screenshot) {
+      button.textContent = "Sending…";
+      var marks = markRecords();
       strokes = saved;
-      openIssue(url);
-      if (blob) {
-        showAfter("The GitHub issue is open in a new tab, and blacksuit-feedback.png was downloaded. Click Copy picture, then click the issue text and paste.");
-      } else {
-        showAfter("The GitHub issue is open in a new tab. This note has no circles, so there is no picture to paste.");
-      }
+      var body = payload(text, marks, screenshot);
+      var droppedPicture = strokes.length > 0 && !screenshot;
+      return postNote(body, key).then(function (res) {
+        if ((res.status === 413) && body.screenshot) {
+          delete body.screenshot;
+          droppedPicture = true;
+          return postNote(body, key);
+        }
+        return res;
+      }).then(function (res) {
+        if (res.status === 401 || res.status === 403) {
+          forgetKey();
+          error.textContent = "That key didn't work. Paste it again, then send.";
+          keyBox.hidden = false;
+          keyInput.focus();
+          return;
+        }
+        if (!res.ok) {
+          error.textContent = "It didn't send. Try again in a moment.";
+          return;
+        }
+        showAfter(droppedPicture
+          ? "Sent! Your assistant got it. The picture was too big, so only the note and marks were sent."
+          : "Sent! Your assistant got it.");
+      });
     }).catch(function () {
       strokes = saved;
-      var url = issueUrl(text, false);
-      strokes = saved;
-      openIssue(url);
-      showAfter("The GitHub issue is open in a new tab. The picture could not be made, so the written list of marks is the guide.");
+      error.textContent = "It didn't send. Check your connection and try again.";
     }).then(function () {
       button.disabled = false;
-      button.textContent = "Open GitHub issue";
+      button.textContent = "Send to my assistant";
     });
   });
 
-  copyBtn.addEventListener("click", function () {
-    copyPicture().then(function () {
-      copyBtn.textContent = "Copied";
-    }).catch(function () {
-      copyBtn.textContent = "Copy failed — use the download";
-    });
+  forgetBtn.addEventListener("click", function () {
+    forgetKey();
+    error.textContent = "The saved key was forgotten. Paste it again before the next send.";
+  });
+
+  root.querySelector(".fb-github").addEventListener("click", function (event) {
+    event.preventDefault();
+    var text = note.value.trim() || "(no note yet)";
+    window.open(issueUrl(text, false), "_blank", "noopener,noreferrer");
   });
 
   root.querySelector(".fb-another").addEventListener("click", function () {
     strokes = [];
-    pictureBlob = null;
     note.value = "";
     category.value = "";
-    copyBtn.textContent = "Copy picture";
+    error.textContent = "";
     panel.hidden = true;
     redraw();
     setMode("draw");

@@ -141,7 +141,8 @@
 }
 
 .fb-panel select,
-.fb-panel textarea {
+.fb-panel textarea,
+.fb-panel input {
   width: 100%;
   border: 1px solid rgba(244, 241, 234, 0.2);
   border-radius: 0;
@@ -196,8 +197,30 @@
   line-height: 1.45;
 }
 
-.fb-after a {
+.fb-after a,
+.fb-github-row a {
   color: #f8b800;
+}
+
+.fb-key-help,
+.fb-github-row,
+.fb-key-row {
+  margin: 0.55rem 0 0;
+  color: #9bb4c6;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.fb-panel .fb-forget {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f8b800;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  cursor: pointer;
 }
 
 @media (max-width: 640px) {
