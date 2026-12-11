@@ -30,21 +30,15 @@ The contact form still does not send mail. Replace the placeholder email, phone,
 
 ## Owner feedback
 
-Visitors never see this. The feedback key is not in this repository. You keep it in your browser.
-
-To pair this browser, open any page with `#feedback-key=` and your key immediately after the equals sign:
-
-`https://bgjackso.github.io/BlacksuitIndustries-website/#feedback-key=`
-
-The page stores the key, turns feedback mode on, and removes the key from the address bar. A fragment is not sent to the server. You can also turn the tool on without a key by opening `?feedback=1`. **Send to my assistant** then asks you to paste the key once. **Forget key** removes it.
+Visitors never see this. Open any page with `?feedback=1` to turn it on in this browser:
 
 https://bgjackso.github.io/BlacksuitIndustries-website/?feedback=1
 
-**Mark the page** sits at the bottom right. Draw circles, scribbles, or arrows. **Scroll** lets the page move; **Draw** returns to the pen. **Undo** and **Clear** edit the marks. **Write note** is where you say what should change. A note with no marks is about the whole page.
+The choice is saved, so **Mark the page** stays at the bottom right while you move around. Draw circles, scribbles, or arrows. **Scroll** lets the page move; **Draw** returns to the pen. **Undo** and **Clear** edit the marks. **Write note** is where you say what should change. A note with no marks is about the whole page.
 
-**Send to my assistant** posts the note, the page address, each mark’s box and the text inside it, and a small picture of the marked screen. When it works, the panel says “Sent! Your assistant got it.” If the key is rejected, it is forgotten and you can paste it again. **Or open a GitHub issue instead** is only a backup.
+**Send to my assistant** posts the note, the page address, each mark’s box and the text inside it, and a small picture of the marked screen. When it works, the panel says “Sent! Your assistant got it.” **Or open a GitHub issue instead** is only a backup.
 
-Turn the tool off with the × (it asks you to confirm), or open any page with `?feedback=0`. That does not forget the key.
+Turn the tool off with the × (it asks you to confirm), or open any page with `?feedback=0`.
 
 The picture helper is [html2canvas](https://html2canvas.hertzen.com) 1.4.1 (MIT). It is loaded only after feedback mode is on. See `js/html2canvas.LICENSE.txt`.
 

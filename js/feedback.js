@@ -1,27 +1,14 @@
 (function () {
   var STORAGE_KEY = "bsi-feedback";
-  var KEY_STORAGE = "bsi-feedback-key";
   var MAX_URL = 1900;
   var REPO = "https://github.com/Bgjackso/BlacksuitIndustries-website";
-  var WEBHOOK = "https://api2.cursor.sh/automations/webhook/1c69f420-cb0b-57ec-9dc8-3d7848169593";
+  var RELAY = "https://blacksuit-feedback-relay.blacksuit.workers.dev/";
 
-  var justPaired = false;
-  var hashKey = "";
-  try {
-    hashKey = new URLSearchParams(window.location.hash.replace(/^#/, "")).get("feedback-key") || "";
-  } catch (err) { hashKey = ""; }
-  if (hashKey) {
-    justPaired = true;
-    try {
-      localStorage.setItem(KEY_STORAGE, hashKey);
-      localStorage.setItem(STORAGE_KEY, "1");
-    } catch (err) { /* private mode */ }
-    history.replaceState(null, "", window.location.pathname + window.location.search);
-  }
+  try { localStorage.removeItem("bsi-feedback-key"); } catch (err) { /* private mode */ }
 
   var params = new URLSearchParams(window.location.search);
   var flag = params.get("feedback");
-  if (!justPaired && flag === "0") {
+  if (flag === "0") {
     try { localStorage.removeItem(STORAGE_KEY); } catch (err) { /* private mode */ }
   } else if (flag === "1") {
     try { localStorage.setItem(STORAGE_KEY, "1"); } catch (err) { /* private mode */ }
@@ -75,18 +62,11 @@
         '<label class="fb-field"><span>Note</span>' +
           '<textarea class="fb-note" maxlength="800" placeholder="Say what to change, in plain language."></textarea>' +
         "</label>" +
-        '<div class="fb-key" hidden>' +
-          '<label class="fb-field"><span>Feedback key</span>' +
-            '<input class="fb-key-input" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your feedback key">' +
-          "</label>" +
-          '<p class="fb-key-help">This stays in this browser only. It is not saved in the website.</p>' +
-        "</div>" +
         '<p class="fb-error" role="alert"></p>' +
         '<div class="fb-actions">' +
           '<button type="submit" class="fb-primary">Send to my assistant</button>' +
           '<button type="button" class="fb-secondary">Back to drawing</button>' +
         "</div>" +
-        '<p class="fb-key-row"><button type="button" class="fb-forget" hidden>Forget key</button></p>' +
         '<p class="fb-github-row"><a class="fb-github" href="#">Or open a GitHub issue instead</a></p>' +
       "</form>" +
       '<div class="fb-after" hidden>' +
@@ -115,26 +95,7 @@
   var error = root.querySelector(".fb-error");
   var after = root.querySelector(".fb-after");
   var afterText = root.querySelector(".fb-after-text");
-  var keyBox = root.querySelector(".fb-key");
-  var keyInput = root.querySelector(".fb-key-input");
-  var forgetBtn = root.querySelector(".fb-forget");
   var off = root.querySelector(".fb-off");
-
-  function storedKey() {
-    try { return localStorage.getItem(KEY_STORAGE) || ""; } catch (err) { return ""; }
-  }
-
-  function forgetKey() {
-    try { localStorage.removeItem(KEY_STORAGE); } catch (err) { /* ignore */ }
-    keyInput.value = "";
-    syncKeyUi();
-  }
-
-  function syncKeyUi() {
-    var has = !!storedKey();
-    keyBox.hidden = has;
-    forgetBtn.hidden = !has;
-  }
 
   function resize() {
     var dpr = window.devicePixelRatio || 1;
@@ -533,13 +494,10 @@
     return body;
   }
 
-  function postNote(body, key) {
-    return fetch(WEBHOOK, {
+  function postNote(body) {
+    return fetch(RELAY, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer " + key
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body)
     });
   }
@@ -597,7 +555,6 @@
     error.textContent = "";
     form.hidden = false;
     after.hidden = true;
-    syncKeyUi();
     if (!strokes.length) {
       where.textContent = "No circles yet. This note will be about the whole page. Draw first if you want to point at something.";
     } else {
@@ -623,24 +580,6 @@
       note.focus();
       return;
     }
-    if (!storedKey()) {
-      var typed = keyInput.value.trim();
-      if (!typed) {
-        keyBox.hidden = false;
-        error.textContent = "Paste your feedback key, then send.";
-        keyInput.focus();
-        return;
-      }
-      try { localStorage.setItem(KEY_STORAGE, typed); } catch (err) { /* ignore */ }
-      keyInput.value = "";
-      syncKeyUi();
-    }
-    var key = storedKey();
-    if (!key) {
-      error.textContent = "Paste your feedback key, then send.";
-      keyBox.hidden = false;
-      return;
-    }
     error.textContent = "";
     var button = form.querySelector(".fb-primary");
     button.disabled = true;
@@ -652,19 +591,20 @@
       strokes = saved;
       var body = payload(text, marks, screenshot);
       var droppedPicture = strokes.length > 0 && !screenshot;
-      return postNote(body, key).then(function (res) {
-        if ((res.status === 413) && body.screenshot) {
+      return postNote(body).then(function (res) {
+        if (res.status === 413 && body.screenshot) {
           delete body.screenshot;
           droppedPicture = true;
-          return postNote(body, key);
+          return postNote(body);
         }
         return res;
       }).then(function (res) {
-        if (res.status === 401 || res.status === 403) {
-          forgetKey();
-          error.textContent = "That key didn't work. Paste it again, then send.";
-          keyBox.hidden = false;
-          keyInput.focus();
+        if (res.status === 400) {
+          error.textContent = "That note couldn't be sent. Try a shorter note.";
+          return;
+        }
+        if (res.status === 502) {
+          error.textContent = "The assistant didn't get it. Try again in a moment.";
           return;
         }
         if (!res.ok) {
@@ -682,11 +622,6 @@
       button.disabled = false;
       button.textContent = "Send to my assistant";
     });
-  });
-
-  forgetBtn.addEventListener("click", function () {
-    forgetKey();
-    error.textContent = "The saved key was forgotten. Paste it again before the next send.";
   });
 
   root.querySelector(".fb-github").addEventListener("click", function (event) {
