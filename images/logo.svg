@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <title>Blacksuit Industries</title>
+  <defs>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="26.00" y1="104.00" x2="174.00" y2="88.00">
+      <stop offset="0" stop-color="#d87400"/>
+      <stop offset="0.36" stop-color="#f89000"/>
+      <stop offset="0.5" stop-color="#f8b800"/>
+      <stop offset="0.63" stop-color="#ffe7aa"/>
+      <stop offset="0.8" stop-color="#ffc83d"/>
+      <stop offset="1" stop-color="#f8b800"/>
+    </linearGradient>
+    <linearGradient id="steel" gradientUnits="userSpaceOnUse" x1="24" y1="18" x2="176" y2="182">
+      <stop offset="0" stop-color="#1c4158"/>
+      <stop offset="0.2" stop-color="#8aabbd"/>
+      <stop offset="0.4" stop-color="#2e5c78"/>
+      <stop offset="0.72" stop-color="#285068"/>
+      <stop offset="1" stop-color="#132838"/>
+    </linearGradient>
+    <linearGradient id="char" gradientUnits="userSpaceOnUse" x1="96" y1="16" x2="108" y2="184">
+      <stop offset="0" stop-color="#6d6d6d"/>
+      <stop offset="0.48" stop-color="#545454"/>
+      <stop offset="1" stop-color="#3e3e3e"/>
+    </linearGradient>
+    <clipPath id="facet">
+      <polygon points="100.00,26.00 78.64,63.00 121.36,63.00"/>
+      <polygon points="100.00,63.00 132.04,118.50 67.96,118.50"/>
+    </clipPath>
+  </defs>
+  <polygon points="100.00,174.00 35.91,63.00 164.09,63.00" fill="url(#char)"/>
+  <polygon points="100.00,26.00 78.64,63.00 121.36,63.00" fill="url(#gold)"/>
+  <polygon points="35.91,137.00 57.28,100.00 78.64,137.00" fill="url(#gold)"/>
+  <polygon points="164.09,137.00 142.72,100.00 121.36,137.00" fill="url(#gold)"/>
+  <polygon points="100.00,63.00 132.04,118.50 67.96,118.50" fill="url(#gold)"/>
+  <g stroke="url(#steel)" stroke-width="4.35" stroke-linejoin="miter">
+    <polygon points="100.00,26.00 164.09,137.00 35.91,137.00"/>
+    <polygon points="100.00,174.00 35.91,63.00 164.09,63.00"/>
+    <circle cx="100.0" cy="100.0" r="83.40"/>
+  </g>
+  <g clip-path="url(#facet)" stroke="url(#steel)" stroke-width="3.0449999999999995">
+    <line x1="100.00" y1="26.40" x2="100.00" y2="118.20"/>
+  </g>
+</svg>

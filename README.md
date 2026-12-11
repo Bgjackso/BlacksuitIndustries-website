@@ -54,12 +54,11 @@ Open [http://127.0.0.1:8742](http://127.0.0.1:8742).
 
 ## Images
 
-Every distinct image in the WordPress media library was downloaded. WordPress size variants were left out. Two uploads were byte-for-byte copies of others (the July logo matches the March site logo, and one cyberpunk study was uploaded twice), so one file of each pair is kept. Transparent padding around the two logos was cropped so the mark reads at header size. The artwork is unchanged.
+Every distinct image in the WordPress media library was downloaded. WordPress size variants were left out. Two uploads were byte-for-byte copies of others (the July logo matches the March site logo, and one cyberpunk study was uploaded twice), so one file of each pair is kept. The hexagram mark is redrawn as `images/logo.svg`: same geometry and the same gold, charcoal, and steel, with a sharper edge and a light metallic sheen. The header, the home hero, and the favicon all use that file.
 
 | File | Original |
 | --- | --- |
-| `images/logo.png` | [smaller-logo.png](https://blacksuitindustries.com/wp-content/uploads/2025/03/smaller-logo.png) (site logo; the July copy is identical) |
-| `images/logo-mark.png` | [smaller-logo2.png](https://blacksuitindustries.com/wp-content/uploads/2025/03/smaller-logo2.png) |
+| `images/logo.svg` | Redrawn from [smaller-logo.png](https://blacksuitindustries.com/wp-content/uploads/2025/03/smaller-logo.png) and [smaller-logo2.png](https://blacksuitindustries.com/wp-content/uploads/2025/03/smaller-logo2.png) |
 | `images/concept-sunny-san-diego.jpg` | [Sunny San Diego study](https://blacksuitindustries.com/wp-content/uploads/2025/07/Sunny-San-Diego-futuristic-themed-city-with-a-building-sign-at-the-top-_Blacksuit-Industires_.-Add-a-store-underneath-the-building-called-_Blacks-Game-Lounge_.jpg) |
 | `images/concept-game-lounge-interior.jpg` | [Game lounge interior](https://blacksuitindustries.com/wp-content/uploads/2025/07/The-inside-of-a-computer-arcade-called-_Blacks-Game-Lounge_.-Include-VR-headsets-gaming-computers-and-racing-simulators.jpg) |
 
