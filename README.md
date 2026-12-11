@@ -62,8 +62,6 @@ Every distinct image in the WordPress media library was downloaded. WordPress si
 | `images/logo-mark.png` | [smaller-logo2.png](https://blacksuitindustries.com/wp-content/uploads/2025/03/smaller-logo2.png) |
 | `images/concept-sunny-san-diego.jpg` | [Sunny San Diego study](https://blacksuitindustries.com/wp-content/uploads/2025/07/Sunny-San-Diego-futuristic-themed-city-with-a-building-sign-at-the-top-_Blacksuit-Industires_.-Add-a-store-underneath-the-building-called-_Blacks-Game-Lounge_.jpg) |
 | `images/concept-game-lounge-interior.jpg` | [Game lounge interior](https://blacksuitindustries.com/wp-content/uploads/2025/07/The-inside-of-a-computer-arcade-called-_Blacks-Game-Lounge_.-Include-VR-headsets-gaming-computers-and-racing-simulators.jpg) |
-| `images/concept-cyberpunk.jpg` | [Cyberpunk tower study](https://blacksuitindustries.com/wp-content/uploads/2025/07/Cyberpunk-themed-city-with-a-building-sign-at-the-top-_Blacksuit-Industires_.-Add-a-store-underneath-the-building-called-_Blacks-Game-Lounge_2.jpg) |
-| `images/concept-cyberpunk-lounge.jpg` | [Street-level lounge study](https://blacksuitindustries.com/wp-content/uploads/2025/07/Cyberpunk-themed-city-with-a-building-called-_Blacksuit-Industires_.-Add-a-store-underneath-the-building-called-_Blacks-Lounge_.jpg) |
 
 The photos are concept studies the company already published. Captions on the site say so, so they are not presented as pictures of an open location.
 

@@ -425,27 +425,80 @@
     return url.length > 250 * 1024 ? "" : url;
   }
 
+  function imagesInView() {
+    return Array.prototype.filter.call(document.images, function (img) {
+      var rect = img.getBoundingClientRect();
+      return rect.width > 8 && rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
+    });
+  }
+
+  function waitForView() {
+    var pending = imagesInView().filter(function (img) { return !img.complete || !img.naturalWidth; });
+    var loaded = pending.length
+      ? Promise.all(pending.map(function (img) {
+        return new Promise(function (resolve) {
+          img.addEventListener("load", resolve, { once: true });
+          img.addEventListener("error", resolve, { once: true });
+        });
+      }))
+      : Promise.resolve();
+    return Promise.race([
+      loaded,
+      new Promise(function (resolve) { setTimeout(resolve, 2500); })
+    ]).then(function () {
+      return new Promise(function (resolve) {
+        requestAnimationFrame(function () { requestAnimationFrame(resolve); });
+      });
+    });
+  }
+
+  function cropViewport(surface) {
+    var doc = document.documentElement;
+    var fullHeight = Math.max(doc.scrollHeight, window.scrollY + window.innerHeight);
+    if (surface.height <= window.innerHeight * 1.4) return surface;
+    var scaleX = surface.width / Math.max(doc.scrollWidth, window.innerWidth);
+    var scaleY = surface.height / fullHeight;
+    var crop = document.createElement("canvas");
+    crop.width = Math.max(1, Math.round(window.innerWidth * scaleX));
+    crop.height = Math.max(1, Math.round(window.innerHeight * scaleY));
+    crop.getContext("2d").drawImage(
+      surface,
+      window.scrollX * scaleX,
+      window.scrollY * scaleY,
+      crop.width,
+      crop.height,
+      0,
+      0,
+      crop.width,
+      crop.height
+    );
+    return crop;
+  }
+
   function takePicture() {
     if (!strokes.length) return Promise.resolve("");
-    return loadLibrary().then(function () {
-      return window.html2canvas(document.body, {
+    return loadLibrary().then(waitForView).then(function () {
+      var doc = document.documentElement;
+      return window.html2canvas(doc, {
         backgroundColor: "#07080a",
         scale: 1,
         useCORS: true,
         logging: false,
+        imageTimeout: 4000,
         x: window.scrollX,
         y: window.scrollY,
         width: window.innerWidth,
         height: window.innerHeight,
-        windowWidth: window.innerWidth,
-        windowHeight: window.innerHeight,
-        scrollX: -window.scrollX,
-        scrollY: -window.scrollY,
+        windowWidth: Math.max(doc.scrollWidth, window.innerWidth),
+        windowHeight: Math.max(doc.scrollHeight, window.scrollY + window.innerHeight),
+        scrollX: 0,
+        scrollY: 0,
         ignoreElements: function (el) { return el === root || root.contains(el); }
       });
     }).then(function (surface) {
-      paintMarks(surface);
-      return jpegDataUrl(surface);
+      var view = cropViewport(surface);
+      paintMarks(view);
+      return jpegDataUrl(view);
     }).catch(function () { return ""; });
   }
 
