@@ -4,9 +4,9 @@ A static redesign of the public site at [blacksuitindustries.com](https://blacks
 
 - **Home** — who the company is, and a short pass over blockchain, IT consulting, computer repair, and the ventures still ahead.
 - **Future Plans** — Black’s Game Lounge, the community marketplace, agriculture (info coming soon), and the published concepts for the company and the lounge.
-- **Computer Repair** — the repair and consulting desk, with a contact form that is deliberately not wired up.
+- **Computer Repair** — the repair and consulting desk. The request form sends to info@blacksuitindustries.com.
 
-Copy stays with what the current site actually says. Prices, a phone number, an address, and testimonials are not invented. Contact details are marked placeholders.
+Copy stays with what the current site actually says. Prices, a phone number, an address, and testimonials are not invented. Phone, mailing address, and service area are still marked as coming soon.
 
 ## Demo
 
@@ -26,7 +26,7 @@ To upload by hand instead, use the release zip `blacksuit-industries-porkbun.zip
 
 `404.html` is the unknown-page screen. Point the host at it if the panel has a custom 404 setting.
 
-The contact form still does not send mail. Replace the placeholder email, phone, and service area, and connect the form to an inbox, before treating the domain as the public desk.
+The repair form posts to [FormSubmit](https://formsubmit.co) for `info@blacksuitindustries.com`. The first time that address is used, FormSubmit emails the inbox to confirm it. After that confirmation, requests arrive there. Phone and the PO box are still placeholders.
 
 ## Owner feedback
 

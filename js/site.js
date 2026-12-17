@@ -41,7 +41,12 @@
   if (!form) return;
 
   const result = document.getElementById("form-result");
-  const revise = document.getElementById("form-revise");
+  const again = document.getElementById("form-again");
+  const status = document.getElementById("form-status");
+  const submitBtn = form.querySelector("[type='submit']");
+  const submitLabel = submitBtn ? submitBtn.textContent : "Send request";
+  const inbox = "info@blacksuitindustries.com";
+  const subject = "New repair & IT request — Blacksuit Industries";
 
   function setError(field, message) {
     const error = document.getElementById(field.id + "-error");
@@ -84,18 +89,97 @@
     return nameOk && emailOk && phoneOk && serviceOk && messageOk;
   }
 
+  function hideStatus() {
+    if (!status) return;
+    status.hidden = true;
+    status.classList.remove("is-error");
+    status.replaceChildren();
+  }
+
+  function mailtoFallback() {
+    const lines = [
+      "Name: " + form.name.value.trim(),
+      "Email: " + form.email.value.trim(),
+      "Phone: " + (form.phone.value.trim() || "(not given)"),
+      "What needs help: " + form.service.value,
+      "",
+      form.message.value.trim()
+    ];
+    return (
+      "mailto:" + inbox +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(lines.join("\n").slice(0, 1200))
+    );
+  }
+
+  function showError() {
+    if (!status) return;
+    status.classList.add("is-error");
+    status.replaceChildren();
+    status.append("Something got in the way, and the note did not send. Try again, or email ");
+    const link = document.createElement("a");
+    link.href = mailtoFallback();
+    link.textContent = inbox;
+    status.append(link);
+    status.append(" and we'll take it from there.");
+    status.hidden = false;
+  }
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
+    if (form._honey && form._honey.value) return;
     if (!validate()) {
       const first = form.querySelector("[aria-invalid='true']");
       if (first) first.focus();
       return;
     }
-    form.hidden = true;
-    if (result) {
-      result.hidden = false;
-      result.focus();
+    hideStatus();
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending…";
     }
+
+    const payload = {
+      name: form.name.value.trim(),
+      email: form.email.value.trim(),
+      phone: form.phone.value.trim(),
+      service: form.service.value,
+      message: form.message.value.trim(),
+      _subject: subject,
+      _template: "table",
+      _honey: form._honey ? form._honey.value : ""
+    };
+
+    fetch("https://formsubmit.co/ajax/" + inbox, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json"
+      },
+      body: JSON.stringify(payload)
+    })
+      .then(function (response) {
+        if (!response.ok) throw new Error("Request failed");
+        return response.json();
+      })
+      .then(function (data) {
+        if (data && (data.success === false || data.success === "false")) {
+          throw new Error("Rejected");
+        }
+        form.reset();
+        form.hidden = true;
+        if (result) {
+          result.hidden = false;
+          result.focus();
+        }
+      })
+      .catch(function () {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = submitLabel;
+        }
+        showError();
+      });
   });
 
   form.addEventListener("input", function (event) {
@@ -105,9 +189,14 @@
     }
   });
 
-  if (revise) {
-    revise.addEventListener("click", function () {
+  if (again) {
+    again.addEventListener("click", function () {
       if (result) result.hidden = true;
+      hideStatus();
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = submitLabel;
+      }
       form.hidden = false;
       form.name.focus();
     });
