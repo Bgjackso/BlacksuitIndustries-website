@@ -698,9 +698,11 @@ p + p {
 }
 
 .contact-panel {
-  padding: 1.35rem 1.15rem 1.4rem;
+  min-width: 0;
+  padding: 1.35rem 1.25rem 1.4rem;
   background: var(--bg-raise);
   border: 1px solid var(--line);
+  overflow-wrap: anywhere;
 }
 
 .contact-panel h2 {
@@ -720,9 +722,10 @@ p + p {
 
 .placeholders > div {
   display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr);
-  gap: 0.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.15rem;
   align-items: baseline;
+  min-width: 0;
   padding: 0.7rem 0;
   border-top: 1px solid var(--line-soft);
 }
@@ -740,6 +743,8 @@ p + p {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .ph-value {
@@ -748,10 +753,15 @@ p + p {
 }
 
 .contact-mail {
+  min-width: 0;
+  max-width: 100%;
   color: var(--gold);
   font-family: var(--display);
+  font-size: 0.98rem;
   font-weight: 680;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
   text-underline-offset: 0.18em;
 }
 
@@ -949,7 +959,6 @@ form[hidden] {
   }
 
   .placeholders > div {
-    grid-template-columns: 1fr;
     gap: 0.2rem;
   }
 }
